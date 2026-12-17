@@ -1,4 +1,5 @@
-import { test, expect, APIResponse } from '@playwright/test';
+import { APIResponse } from '@playwright/test';
+import { test, expect } from '../../fixtures/test';
 
 // This API always returns HTTP 200; the real status is in the "responseCode" field of the body.
 async function body(response: APIResponse) {
@@ -7,7 +8,7 @@ async function body(response: APIResponse) {
 }
 
 test.describe('Products API', () => {
-  test('GET /api/productsList returns all products', async ({ request }) => {
+  test('GET /api/productsList returns all products', { tag: '@smoke' }, async ({ request }) => {
     const data = await body(await request.get('/api/productsList'));
     expect(data.responseCode).toBe(200);
     expect(data.products.length).toBeGreaterThan(0);
@@ -30,7 +31,7 @@ test.describe('Products API', () => {
     expect(data.message).toBe('This request method is not supported.');
   });
 
-  test('GET /api/brandsList returns brands', async ({ request }) => {
+  test('GET /api/brandsList returns brands', { tag: '@smoke' }, async ({ request }) => {
     const data = await body(await request.get('/api/brandsList'));
     expect(data.responseCode).toBe(200);
     expect(data.brands.length).toBeGreaterThan(0);

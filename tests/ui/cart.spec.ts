@@ -4,7 +4,7 @@ const BACKPACK = 'Sauce Labs Backpack';
 const BIKE_LIGHT = 'Sauce Labs Bike Light';
 
 test.describe('Cart', () => {
-  test('adding products updates the cart badge', async ({ loggedIn }) => {
+  test('adding products updates the cart badge', { tag: '@smoke' }, async ({ loggedIn }) => {
     await loggedIn.addToCart(BACKPACK);
     await expect(loggedIn.cartBadge).toHaveText('1');
     await loggedIn.addToCart(BIKE_LIGHT);

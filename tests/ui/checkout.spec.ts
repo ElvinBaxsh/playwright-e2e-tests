@@ -15,7 +15,7 @@ test.describe('Checkout', () => {
     await expect(checkoutPage.firstName).toBeEditable();
   });
 
-  test('user completes an order end to end', async ({ checkoutPage, page }) => {
+  test('user completes an order end to end', { tag: '@smoke' }, async ({ checkoutPage, page }) => {
     await checkoutPage.fillInfo(customer);
     await expect(page).toHaveURL(/checkout-step-two\.html/);
     await checkoutPage.finish();

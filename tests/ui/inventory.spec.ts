@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/test';
 
 test.describe('Products', () => {
-  test('shows 6 products', async ({ loggedIn }) => {
+  test('shows 6 products', { tag: '@smoke' }, async ({ loggedIn }) => {
     await expect(loggedIn.items).toHaveCount(6);
   });
 

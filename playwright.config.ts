@@ -8,7 +8,22 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : undefined,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }],
+    [
+      'allure-playwright',
+      {
+        resultsDir: 'allure-results',
+        environmentInfo: {
+          'UI app': UI_URL,
+          'API app': 'https://automationexercise.com',
+          'Node.js': process.version,
+          OS: process.platform,
+        },
+      },
+    ],
+  ],
   use: {
     testIdAttribute: 'data-test',
     trace: 'on-first-retry',

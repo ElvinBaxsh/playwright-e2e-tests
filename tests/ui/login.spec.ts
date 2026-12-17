@@ -6,7 +6,7 @@ test.describe('Login', () => {
     await loginPage.open();
   });
 
-  test('standard user can log in', async ({ loginPage, inventoryPage }) => {
+  test('standard user can log in', { tag: '@smoke' }, async ({ loginPage, inventoryPage }) => {
     await loginPage.login(users.standard, PASSWORD);
     await inventoryPage.expectLoaded();
   });
